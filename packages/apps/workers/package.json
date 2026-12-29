@@ -1,0 +1,23 @@
+{
+    "name": "@chatgpt-telegram-workers/workers",
+    "version": "1.10.7",
+    "type": "module",
+    "main": "./dist/index.js",
+    "scripts": {
+        "build": "pnpm tsx scripts/build.ts && pnpm tsx scripts/check-bundle.ts",
+        "clean": "rm -rf dist && rm -rf node_modules && rm -rf tsconfig.tsbuildinfo",
+        "build:deps": "pnpm --filter \"@chatgpt-telegram-workers/workers^...\" build",
+        "dev": "pnpm run build:deps && cf dev",
+        "deploy": "pnpm run build:deps && cf deploy",
+        "deploy:version": "pnpm run build:deps && cf workers versions create"
+    },
+    "dependencies": {
+        "@chatgpt-telegram-workers/core": "workspace:*"
+    },
+    "devDependencies": {
+        "@cloudflare/vite-plugin": "^2.2.3",
+        "cf": "^1.0.0",
+        "jsonc-parser": "^3.3.1",
+        "vite": "^8.3.8"
+    }
+}
